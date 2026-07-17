@@ -1,0 +1,21 @@
+name: nested_comments_tree
+description: "Production-grade nested comments: an incremental in-memory tree engine with out-of-order sync, optimistic replies, live updates, search, and offline handling."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  connectivity_plus: ^7.3.0
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
