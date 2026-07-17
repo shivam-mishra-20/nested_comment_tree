@@ -17,6 +17,7 @@ parents, duplicates, reconnect re-deliveries — without ever rebuilding the tre
 | Search + highlight | Debounced (300 ms) search over author+message, in-place span highlighting, auto-expands ancestors of matches | Search widget tests |
 | Offline detection | `connectivity_plus` behind a service interface: banner, reply disabled, updates paused, **auto-reconnect** | Connectivity provider + widget tests |
 | No TreeView package | Hand-built engine + recursive widgets | — |
+| **Bonus:** start new root discussions | FAB → M3 bottom sheet (validated form) → the same optimistic pipeline with `parentId = null` | New-comment widget tests |
 
 ## Architecture
 

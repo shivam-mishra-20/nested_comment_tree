@@ -8,6 +8,7 @@ import '../providers/connectivity_provider.dart';
 import '../repositories/comment_repository.dart';
 import 'comment_search_field.dart';
 import 'comment_tile.dart';
+import 'new_comment_sheet.dart';
 
 /// The comments page: app bar, then loading / error / thread list.
 ///
@@ -98,6 +99,30 @@ class CommentsScreen extends ConsumerWidget {
           ),
         ],
       ),
+      floatingActionButton: const _NewCommentFab(),
+    );
+  }
+}
+
+/// FAB for starting a new root discussion (bonus feature).
+///
+/// Const with a single boolean subscription — it rebuilds on connectivity
+/// flips and nothing else. Disabled offline for the same reason Reply is:
+/// with no connectivity there is no confirmation coming, so don't invite
+/// a submission that can only fail.
+class _NewCommentFab extends ConsumerWidget {
+  const _NewCommentFab();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bool online = ref.watch(isOnlineProvider);
+    return FloatingActionButton.extended(
+      onPressed: online ? () => NewCommentSheet.show(context) : null,
+      tooltip: online
+          ? 'Start a new discussion'
+          : 'Unavailable while offline',
+      icon: const Icon(Icons.add_comment_outlined),
+      label: const Text('New Comment'),
     );
   }
 }
@@ -170,8 +195,10 @@ class _CommentList extends ConsumerWidget {
         final double horizontalPadding =
             constraints.maxWidth > 840 ? (constraints.maxWidth - 760) / 2 : 8;
         return ListView.builder(
-          padding: EdgeInsets.symmetric(
-              horizontal: horizontalPadding, vertical: 8),
+          // Bottom padding leaves clearance for the extended FAB so the
+          // last thread's actions are never covered.
+          padding: EdgeInsets.fromLTRB(
+              horizontalPadding, 8, horizontalPadding, 88),
           // Phase 11: expansion/scroll state lives in the ENGINE, not in
           // widget State, so keep-alive bookkeeping per item is pure
           // overhead — drop it. (Repaint boundaries stay: each item paints
